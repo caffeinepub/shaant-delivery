@@ -1,0 +1,56 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeliveryId__1051918310 = Nat;
+type DeliveryStatus__612827632 = {#completed; #failed; #pending};
+type Delivery__929836926 =
+  {
+    address : Text;
+    assignedTo : UserId__158757552;
+    var completedAt : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    customerName : Text;
+    id : DeliveryId__1051918310;
+    var notes : Text;
+    orderId : Text;
+    var proofPhoto : ?ExternalBlob__246066408;
+    var signatureStatus : SignatureStatus__282256236;
+    var status : DeliveryStatus__612827632
+  };
+type ExternalBlob__246066408 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type SignatureStatus__282256236 =
+  {#declined; #pending; #signed : ExternalBlob__246066408};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 = {name : Text};
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable deliveries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Delivery__929836926]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextDeliveryId : [var Nat];
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+};

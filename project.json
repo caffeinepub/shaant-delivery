@@ -1,0 +1,21 @@
+{
+  "overview": "A delivery management app for Shaant Infosystem delivery partners. Drivers can view assigned deliveries, mark them as complete with photo proof, and track their delivery history — all in a clean mobile-friendly interface.",
+  "features": [
+    "Driver login with Internet Identity",
+    "View and filter assigned deliveries",
+    "Mark deliveries as complete with photo proof",
+    "Capture delivery notes and signature status",
+    "Delivery history with completion rate stats",
+    "Search by order ID or customer name",
+    "Shaant Infosystem branded header and navigation"
+  ],
+  "category": "productivity",
+  "tags": [
+    "delivery",
+    "logistics",
+    "tracking",
+    "mobile",
+    "field-operations"
+  ],
+  "last_updated": "2026-04-08T09:47:15.545Z"
+}

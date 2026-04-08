@@ -1,0 +1,100 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {name: text;};
+type UserId = principal;
+type Timestamp = int;
+type SignatureStatus = 
+ variant {
+   declined;
+   pending;
+   signed: ExternalBlob;
+ };
+type ExternalBlob = blob;
+type DeliveryStatus = 
+ variant {
+   completed;
+   failed;
+   pending;
+ };
+type DeliveryStats = 
+ record {
+   completed: nat;
+   completionRate: nat;
+   failed: nat;
+   pending: nat;
+   total: nat;
+ };
+type DeliveryPublic = 
+ record {
+   address: text;
+   assignedTo: UserId;
+   completedAt: opt Timestamp;
+   createdAt: Timestamp;
+   customerName: text;
+   id: DeliveryId;
+   notes: text;
+   orderId: text;
+   proofPhoto: opt ExternalBlob;
+   signatureStatus: SignatureStatus;
+   status: DeliveryStatus;
+ };
+type DeliveryInput = 
+ record {
+   address: text;
+   assignedTo: UserId;
+   customerName: text;
+   orderId: text;
+ };
+type DeliveryId = nat;
+type CompleteDeliveryInput = 
+ record {
+   deliveryId: DeliveryId;
+   notes: text;
+   proofPhoto: opt ExternalBlob;
+   signatureStatus: SignatureStatus;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assignDelivery: (input: DeliveryInput) -> (DeliveryId);
+  completeDelivery: (input: CompleteDeliveryInput) -> (bool);
+  failDelivery: (deliveryId: DeliveryId) -> (bool);
+  getAllDeliveries: () -> (vec DeliveryPublic) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getDelivery: (deliveryId: DeliveryId) -> (opt DeliveryPublic) query;
+  getMyDeliveries: () -> (vec DeliveryPublic) query;
+  getMyDeliveriesByStatus: (status: DeliveryStatus) ->
+   (vec DeliveryPublic) query;
+  getMyDeliveryStats: () -> (DeliveryStats) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  searchMyDeliveries: (searchTerm: text) -> (vec DeliveryPublic) query;
+}
